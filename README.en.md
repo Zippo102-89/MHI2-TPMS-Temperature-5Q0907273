@@ -34,6 +34,13 @@ Create an empty file `rdks/ROLLBACK` on the SD card and run **Individual Script*
 
 ## Screenshots
 
+On the full tyre-pressure screen and the tyre tile, each wheel's temperature updates when new sensor data arrives:
+
+- below `0 °C`: blue;
+- from `0` through `10 °C`: yellow;
+- above `10 °C`: green;
+- without a current reading: grey `—°C`.
+
 ![Full tyre pressure screen](full-screen.png)
 
 ![Home-screen tyre tile](home-tile.png)
