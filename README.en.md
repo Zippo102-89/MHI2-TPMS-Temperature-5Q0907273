@@ -20,12 +20,12 @@ The stock antenna firmware sends tyre pressures to the head unit but does not pr
 
 1. Confirm the antenna part number in diagnostics. Save the original firmware/backup. Flash `FL_5Q0907273___0011_temp.odx` with VCTool or ODIS. Check faults and pressure/temperature data afterward. The flashing steps depend on the diagnostic tool.
 2. Extract `MIB2_Individual_Script.zip` to the root of the M.I.B. SD card (FAT32, SD1). The card must contain `mod/command.sh`, `rdks/install.sh`, `rdks/rollback.sh`, and `rdks/MHI2TpmsTemperature.jar`; keep the existing M.I.B. files.
-3. Turn on the ignition. Open **M.I.B. → Advanced Settings → Individual Script** in the green menu. Wait for `RDKS temperature exit 0`. If it fails, read the on-screen error before rebooting.
+3. Turn on the ignition. Open **M.I.B. → Advanced Settings → Individual Script** in the green menu. Success: `RDKS INSTALLATION SUCCESS. Reboot the head unit.` On failure, the script prints `RDKS INSTALLATION FAILED`; read the on-screen error and do not reboot.
 4. Reboot the head unit by holding its power button. Check the full tyre pressure screen and the home-screen tyre tile. A sensor without current data shows a grey `—°C`; readings may appear after driving.
 
 ## Roll back the head-unit display patch
 
-Create an empty file `rdks/ROLLBACK` on the SD card, run **Individual Script** again, wait for `RDKS temperature exit 0`, and reboot. Remove `rdks/ROLLBACK` afterward. Rollback removes only this JAR and its `lsd.sh` entry; it does not reflash the antenna.
+Create an empty file `rdks/ROLLBACK` on the SD card and run **Individual Script** again. Success: `RDKS ROLLBACK SUCCESS. Reboot the head unit.` On failure, the script prints `RDKS ROLLBACK FAILED`; read the on-screen error and do not reboot. After a successful rollback, reboot and remove `rdks/ROLLBACK` from the card. Rollback removes only this JAR and its `lsd.sh` entry; it does not reflash the antenna.
 
 ## SHA-256
 
