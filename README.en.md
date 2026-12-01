@@ -12,7 +12,7 @@ The stock antenna firmware sends tyre pressures to the head unit but does not pr
 ## Compatibility
 
 - Antenna: verify part number `5Q0 907 273` in diagnostics before flashing. The current software version may differ; flashing installs `0011`. Do not use this ODX on another unit.
-- Head unit: `MHI2_ER_VWG13_K4525`, MU1367, `/ifs/lsd.jxe` size `55,840,541` bytes. This checks the stock head-unit firmware version, not whether `CarPlayRgNav.jar` is installed. The installer rejects other sizes. `CarPlayRgNav.jar` is not required.
+- Head unit: `MHI2_ER_VWG13_K4525`, MU1367, `/ifs/lsd.jxe` size `55,840,541` bytes. The installer rejects other sizes.
 - Requires direct TPMS sensors that transmit temperature and an installed M.I.B. with a working Individual Script menu item.
 - This patch does not change the instrument cluster.
 
