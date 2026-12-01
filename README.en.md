@@ -7,10 +7,12 @@ This release has two independent parts:
 1. `FL_5Q0907273___0011_temp.odx` — temperature-enabled firmware for the `5Q0 907 273` RDKS antenna, firmware `0011`. Flash it to the antenna ECU with a **diagnostic flashing tool** (VCTool/ODIS). The M.I.B. script does not flash the antenna.
 2. `MIB2_Individual_Script.zip` — temperature display for MHI2_ER_VWG13_K4525 / MU1367. Install through the **M.I.B. green menu → Advanced Settings → Individual Script**.
 
+The stock antenna firmware sends tyre pressures to the head unit but does not provide tyre temperatures in the form this display patch needs. Firmware `0011` enables temperature transmission. Without it, pressure remains available but the display patch has no temperature to show and displays `—°C`. Installing only the head-unit archive will not fix that.
+
 ## Compatibility
 
 - Antenna: verify part number `5Q0 907 273` in diagnostics before flashing. The current software version may differ; flashing installs `0011`. Do not use this ODX on another unit.
-- Head unit: `MHI2_ER_VWG13_K4525`, MU1367, `/ifs/lsd.jxe` size `55,840,541` bytes. The installer rejects other sizes.
+- Head unit: `MHI2_ER_VWG13_K4525`, MU1367, `/ifs/lsd.jxe` size `55,840,541` bytes. This checks the stock head-unit firmware version, not whether `CarPlayRgNav.jar` is installed. The installer rejects other sizes. `CarPlayRgNav.jar` is not required.
 - Requires direct TPMS sensors that transmit temperature and an installed M.I.B. with a working Individual Script menu item.
 - This patch does not change the instrument cluster.
 
@@ -35,7 +37,5 @@ Create an empty file `rdks/ROLLBACK` on the SD card, run **Individual Script** a
 ![Full tyre pressure screen](full-screen.png)
 
 ![Home-screen tyre tile](home-tile.png)
-
-The display patch was tested on a car with `CarPlayRgNav.jar` already installed. The standalone JAR without it and the Individual Script path have not yet been tested on another unit.
 
 Back up an existing `mod/command.sh` on the SD card before extraction: the archive replaces this file.
